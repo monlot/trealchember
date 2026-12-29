@@ -44,7 +44,13 @@ public final class TrialChamber implements ClientModInitializer {
         KeyMapping toggle = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.bvxtrialchamber.toggle", InputConstants.UNKNOWN.getValue(), KeyMapping.Category.MISC));
 
+        KeyMapping menu = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "Меню выбора награды", InputConstants.KEY_J, KeyMapping.Category.MISC));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (menu.consumeClick()) {
+                client.gui.setScreen(new TargetScreen());
+            }
             while (toggle.consumeClick()) {
                 enabled = !enabled;
                 client.gui.hud.setOverlayMessage(Component.literal(
@@ -100,7 +106,7 @@ public final class TrialChamber implements ClientModInitializer {
         LocalPlayer player = client.player;
         VaultBlockEntity last = clicked.get();
         if (last != null && (last.isRemoved() || last.getLevel() != client.level
-                || !last.getSharedData().getDisplayItem().is(Items.HEAVY_CORE))) {
+                || !TargetScreen.target.matches(last.getSharedData().getDisplayItem()))) {
             clicked.clear();
         }
         if (!enabled || player == null || client.level == null || client.gameMode == null
@@ -120,7 +126,7 @@ public final class TrialChamber implements ClientModInitializer {
         if (!active(client.level.getBlockState(pos)) || !player.isWithinBlockInteractionRange(pos, 0.0)
                 || !(client.level.getBlockEntity(pos) instanceof VaultBlockEntity vault)
                 || vault == clicked.get()
-                || !vault.getSharedData().getDisplayItem().is(Items.HEAVY_CORE)) {
+                || !TargetScreen.target.matches(vault.getSharedData().getDisplayItem())) {
             return;
         }
         clicked = new WeakReference<>(vault);
