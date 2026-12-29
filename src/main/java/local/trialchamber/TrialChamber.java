@@ -125,7 +125,7 @@ public final class TrialChamber implements ClientModInitializer {
         }
         clicked = new WeakReference<>(vault);
         if (client.gameMode.useItemOn(player, hand, hit).consumesAction()) {
-            player.swing(hand);
+            player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         }
     }
 }
