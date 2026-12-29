@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "bvxtrialchamber",
+  "version": "1.7.19+26.3",
+  "name": "BVXTrialChamber (порт 26.3)",
+  "description": "Автоклик для навершия. Неофициальный порт мода BVX.SU (by nikstw).",
+  "authors": ["BVX.SU, by nikstw"],
+  "icon": "assets/bvxtrialchamber/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["local.trialchamber.TrialChamber"] },
+  "mixins": ["bvxtrialchamber.mixins.json"],
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.3", "java": ">=25", "fabric-api": "*" }
+}
